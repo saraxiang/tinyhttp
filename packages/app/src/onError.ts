@@ -15,5 +15,5 @@ export const onErrorHandler: ErrorHandler = function (this: App, err: any, _req:
 
   if (typeof err === 'string' || Buffer.isBuffer(err)) res.writeHead(500).end(err)
   else if (code in STATUS_CODES) res.writeHead(code).end(STATUS_CODES[code])
-  else res.writeHead(500).end(err.message)
+  else res.writeHead(500).end(STATUS_CODES[500])
 }

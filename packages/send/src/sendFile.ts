@@ -1,6 +1,6 @@
 import { createReadStream, statSync } from 'node:fs'
 import type { IncomingMessage as I, IncomingHttpHeaders, ServerResponse as S } from 'node:http'
-import { extname, isAbsolute, join } from 'node:path'
+import { extname, isAbsolute, join, resolve } from 'node:path'
 import mime from 'mime'
 import { createETag } from './utils.js'
 
@@ -61,7 +61,12 @@ export const sendFile =
 
     if (caching) enableCaching(res, caching)
 
-    const filePath = root ? join(root, path) : path
+    const filePath = root ? resolve(root, path) : path
+
+    // Prevent path traversal: ensure resolved path stays within root
+    if (root && !filePath.startsWith(resolve(root))) {
+      throw new TypeError('Forbidden: path traversal detected')
+    }
 
     const stats = statSync(filePath)
 

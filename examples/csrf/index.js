@@ -7,7 +7,7 @@ const app = new App()
 
 // Anything with minimum length of 32 bit (or 32 characters) is recommended.
 // Put this on your .env file
-const cookieSecret = 'fvTzvQBQ9zUEUfvZaqjPx8yi4JqrZV85'
+const cookieSecret = process.env.COOKIE_SECRET || 'fvTzvQBQ9zUEUfvZaqjPx8yi4JqrZV85'
 app.use(cookieParser(cookieSecret))
 
 const csrfProtection = csrf({ cookie: { signed: true } })

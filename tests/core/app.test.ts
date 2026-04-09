@@ -239,7 +239,7 @@ describe('Testing App routing', () => {
         }
       })
 
-      await makeFetch(app.listen())('/broken').expect(500, 'Your appearance destroyed this world.')
+      await makeFetch(app.listen())('/broken').expect(500, 'Internal Server Error')
     })
     it('errors in async wares do not destroy the app', async () => {
       const app = new App()
