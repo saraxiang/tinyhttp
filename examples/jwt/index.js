@@ -4,7 +4,7 @@ import jsonwebtoken from 'jsonwebtoken'
 import { urlencoded } from 'milliparsec'
 
 const app = new App()
-const secretToken = 'very secret key'
+const secretToken = process.env.JWT_SECRET || 'very secret key'
 
 app.use(jwt({ secret: secretToken, algorithm: 'HS256' }))
 app.use(urlencoded())
@@ -16,7 +16,10 @@ app.get('/', (_req, res) => {
 app.post('/login', (req, res) => {
   const { body } = req
 
-  if (body.user !== 'admin' || body.pwd !== 'admin') {
+  const expectedUser = process.env.ADMIN_USER || 'admin'
+  const expectedPwd = process.env.ADMIN_PASSWORD || 'admin'
+
+  if (body.user !== expectedUser || body.pwd !== expectedPwd) {
     res.send('Incorrect login')
     return
   }

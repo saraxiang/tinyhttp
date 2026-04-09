@@ -8,7 +8,7 @@ app.use(urlencoded())
 
 app.use(async (req, res, next) => {
   req.session = await getSession({
-    secret: 'super secret text'
+    secret: process.env.SESSION_SECRET || 'super secret text'
   })(req, res)
   next()
 })
@@ -22,7 +22,10 @@ app.post('/login', async (req, res) => {
 
   console.log(`Received body: ${JSON.stringify(req.body)}`)
 
-  if (body.user !== 'admin' || body.pwd !== 'admin') {
+  const expectedUser = process.env.ADMIN_USER || 'admin'
+  const expectedPwd = process.env.ADMIN_PASSWORD || 'admin'
+
+  if (body.user !== expectedUser || body.pwd !== expectedPwd) {
     res.send('Incorrect login')
     return
   }

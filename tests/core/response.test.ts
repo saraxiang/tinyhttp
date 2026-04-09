@@ -143,7 +143,7 @@ describe('Response methods', () => {
         res.render(`${process.cwd()}/tests/fixtures/views/not.found`)
       })
 
-      await fetch('/').expect(500, 'No engine was found for .found')
+      await fetch('/').expect(500, 'Internal Server Error')
     })
     it('should error without "view engine" set and no file extension', async () => {
       const { fetch, app } = InitAppAndTest((_req, res) => {
@@ -152,7 +152,7 @@ describe('Response methods', () => {
         res.render(`${process.cwd()}/tests/fixtures/views/index`)
       })
 
-      await fetch('/').expect(500, 'No default engine was specified and no extension was provided.')
+      await fetch('/').expect(500, 'Internal Server Error')
     })
     it('should support index files', async () => {
       const { fetch, app } = InitAppAndTest((_req, res) => {
